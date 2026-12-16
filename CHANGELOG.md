@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.0.1 - 2026-12-16
+
+### Changed
+
+- README: a new section, "What this list is, and is not", says plainly that the
+  list is a selection of 172 cities and towns, that 55 of them have no Urdu name
+  yet, that no source is recorded for the entries, and that the tests check
+  consistency rather than facts. It invites corrections by issue or pull request.
+- README: `name_ur` is described as missing where no spelling has been added
+  yet, instead of implying every present spelling was checked.
+- Tests check that the README's counts of cities without an Urdu name match the
+  data.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added
