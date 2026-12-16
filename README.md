@@ -6,6 +6,8 @@ Pakistan's provinces, territories and cities as JSON, CSV and MySQL, ready for c
 [![Data: JSON | CSV | SQL](https://img.shields.io/badge/data-JSON%20%7C%20CSV%20%7C%20SQL-informational.svg)](data)
 [![Cities: 172](https://img.shields.io/badge/cities-172-brightgreen.svg)](data/cities.json)
 
+**Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html**
+
 Every address form in Pakistan needs a province dropdown and a city list, and most projects end up typing one by hand. This repository gives you a checked list in the format your stack already uses. All formats are built from one source, so they always match.
 
 ## Contents
