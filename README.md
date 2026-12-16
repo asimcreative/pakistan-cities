@@ -8,11 +8,12 @@ Pakistan's provinces, territories and cities as JSON, CSV and MySQL, ready for c
 
 **Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html**
 
-Every address form in Pakistan needs a province dropdown and a city list, and most projects end up typing one by hand. This repository gives you a checked list in the format your stack already uses. All formats are built from one source, so they always match.
+Every address form in Pakistan needs a province dropdown and a city list, and most projects end up typing one by hand. This repository gives you a ready-made starting list in the format your stack already uses. All formats are built from one source file, so they always match each other.
 
 ## Contents
 
 - [What's included](#whats-included)
+- [What this list is, and is not](#what-this-list-is-and-is-not)
 - [Formats](#formats)
 - [Usage](#usage)
   - [JavaScript / TypeScript](#javascript--typescript)
@@ -39,6 +40,15 @@ Every address form in Pakistan needs a province dropdown and a city list, and mo
 | Azad Jammu and Kashmir | `AJK` | `PK-JK` | territory | 10 | 6 |
 
 The cities are the provincial capitals, the large cities and a set of well-known towns and district headquarters. The list is not exhaustive. A checkout form should still let people type a town that is not listed. The [HTML example](examples/dropdown.html) shows one way to do that.
+
+## What this list is, and is not
+
+- **A selection, not a complete gazetteer.** It has 172 cities and towns. Pakistan has many more towns, and this list does not try to cover every district headquarters or tehsil.
+- **Urdu names are incomplete.** 117 cities have an Urdu name and 55 cities have no Urdu name yet. The ones without are easy to find: `cities.filter((c) => !c.name_ur)`.
+- **No recorded source.** The repository does not record where each entry or spelling came from, and it has not been compared line by line with an official list such as the census tables of the Pakistan Bureau of Statistics. Treat it as a convenient list for address forms, not as an authoritative reference.
+- **The tests check consistency, not facts.** `npm test` checks the structure (no duplicates, every city has a valid province, the list is sorted, Urdu names use Urdu letters, `data/` matches `src/`). It cannot tell whether a town is in the right province or a spelling is right.
+
+If you spot a wrong province, a misspelling, a missing town or a better Urdu spelling, please [open an issue](https://github.com/asimcreative/pakistan-cities/issues) or a pull request (see [Contributing](#contributing)). Corrections that cite a source are the most useful.
 
 ## Formats
 
@@ -75,7 +85,7 @@ The cities are the provincial capitals, the large cities and a set of well-known
 | --- | --- |
 | `id` | Position in the alphabetical list. See the note on ids under [Notes on the data](#notes-on-the-data) before storing it. |
 | `name` | English name. |
-| `name_ur` | Urdu name. Only present where the spelling has been checked, so it is missing for some cities. |
+| `name_ur` | Urdu name. Left out where no spelling has been added yet, so it is missing for 55 cities. |
 | `province` | ISO code of the province or territory, matching `iso` in `provinces.json`. |
 
 The CSV has the columns `id,name,name_ur,province,province_name`.
@@ -166,13 +176,13 @@ The CSV is UTF-8 without a byte order mark. In Excel, open it with **Data > From
 - **Short codes are a convention.** `PB`, `SD`, `KP`, `BA`, `IS` and `GB` are the ISO codes without the `PK-` prefix. `AJK` is the abbreviation in common use for Azad Jammu and Kashmir, whose ISO code is `PK-JK`. These short codes are not an official standard. Use `iso` when you need a stable identifier.
 - **Former FATA.** The former tribal areas were merged into Khyber Pakhtunkhwa in 2018, so towns such as Landi Kotal, Miramshah and Wana are listed under `PK-KP`.
 - **Common names.** Cities use the name people write on an address, for example **Nawabshah** (district: Shaheed Benazirabad), **Mingora** (Swat) and **Wah Cantonment**.
-- **Urdu spellings.** Some Urdu names are written with or without a space, for example فیصل آباد. Each city has one spelling. `name_ur` is left out wherever the spelling was uncertain.
+- **Urdu spellings.** Some Urdu names are written with or without a space, for example فیصل آباد. Each city has one spelling. `name_ur` is left out where no spelling has been added yet.
 - **Ids.** Province ids are fixed. City ids follow alphabetical order and are assigned at build time, so adding a city can change the ids of the cities after it. If you store city ids, keep your own copy (as the Laravel seeder does) and match on `name` + `province` when you update.
 - **No coordinates or population.** These are left out on purpose, to keep the dataset small and easy to check.
 
 ## Contributing
 
-Corrections and additions are welcome by pull request. A missing town, a wrong province or a better Urdu spelling all help.
+Corrections and additions are welcome, by [issue](https://github.com/asimcreative/pakistan-cities/issues) or pull request. A missing town, a wrong province, a misspelling or an Urdu name for one of the 55 cities without one all help.
 
 1. Edit **only** the files in `src/`: `src/cities.json` or `src/provinces.json`. Keep `src/cities.json` sorted by name.
 2. Rebuild the files in `data/` and run the checks:

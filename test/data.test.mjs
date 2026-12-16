@@ -120,6 +120,14 @@ describe('README', () => {
     assert.ok(readme.includes(`Urdu names for ${withUrdu} of the cities`), `README should say ${withUrdu} Urdu names`);
   });
 
+  it('states how many cities have no Urdu name and how big the list is', () => {
+    const missing = cities.length - withUrdu;
+    assert.ok(readme.includes(`It has ${cities.length} cities and towns.`), 'README list size');
+    assert.ok(readme.includes(`${withUrdu} cities have an Urdu name and ${missing} cities have no Urdu name yet`), `README should say ${missing} cities have no Urdu name`);
+    assert.ok(readme.includes(`so it is missing for ${missing} cities`), 'README name_ur field note');
+    assert.ok(readme.includes(`an Urdu name for one of the ${missing} cities without one`), 'README contributing note');
+  });
+
   it('has the right counts in the province table', () => {
     for (const p of provinces) {
       const list = cities.filter((c) => c.province === p.iso);
