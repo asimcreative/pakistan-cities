@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Province and city dropdown - pakistan-cities example</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+    label { display: block; margin-top: 1rem; font-weight: 600; }
+    select, input { display: block; width: 100%; margin-top: 0.35rem; padding: 0.5rem; font: inherit; box-sizing: border-box; }
+    [hidden] { display: none; }
+    output { display: block; margin-top: 1.5rem; padding: 0.75rem; background: #f3f4f6; white-space: pre; font-family: ui-monospace, monospace; }
+  </style>
+</head>
+<body>
+  <!--
+    Serve the repository root over HTTP so the fetch() calls can read data/,
+    for example:  npx serve .   or   python -m http.server
+    then open http://localhost:<port>/examples/dropdown.html
+  -->
+  <h1>Shipping address</h1>
+
+  <form id="address">
+    <label for="province">Province / territory</label>
+    <select id="province" name="province" required>
+      <option value="">Loading...</option>
+    </select>
+
+    <label for="city">City</label>
+    <select id="city" name="city" required disabled>
+      <option value="">Select a province first</option>
+    </select>
+
+    <!-- The list is not exhaustive, so let people type a town that is missing. -->
+    <label for="city-other" hidden>City name</label>
+    <input id="city-other" name="city_other" hidden>
+
+    <output id="result"></output>
+  </form>
+
+  <script type="module">
+    const DATA = '../data';
+    const OTHER = '__other__';
+
+    const provinceSelect = document.querySelector('#province');
+    const citySelect = document.querySelector('#city');
+    const otherInput = document.querySelector('#city-other');
+    const otherLabel = document.querySelector('label[for="city-other"]');
+    const result = document.querySelector('#result');
+
+    const [provinces, cities] = await Promise.all([
+      fetch(`${DATA}/provinces.json`).then((r) => r.json()),
+      fetch(`${DATA}/cities.json`).then((r) => r.json()),
+    ]);
+
+    // Group cities by province ISO code once. cities.json is already sorted.
+    const citiesByProvince = new Map(provinces.map((p) => [p.iso, []]));
+    for (const city of cities) {
+      citiesByProvince.get(city.province).push(city);
+    }
+
+    provinceSelect.replaceChildren(
+      new Option('Select a province', ''),
+      ...provinces.map((p) => new Option(p.name, p.iso)),
+    );
+
+    provinceSelect.addEventListener('change', () => {
+      const list = citiesByProvince.get(provinceSelect.value) ?? [];
+
+      citySelect.replaceChildren(
+        new Option(list.length ? 'Select a city' : 'Select a province first', ''),
+        ...list.map((c) => new Option(c.name, c.name)),
+        ...(list.length ? [new Option('Other (type it below)', OTHER)] : []),
+      );
+      citySelect.disabled = list.length === 0;
+
+      // Islamabad Capital Territory has a single city: pick it for the user.
+      if (list.length === 1) {
+        citySelect.value = list[0].name;
+      }
+
+      toggleOther();
+      show();
+    });
+
+    citySelect.addEventListener('change', () => {
+      toggleOther();
+      show();
+    });
+    otherInput.addEventListener('input', show);
+
+    function toggleOther() {
+      const other = citySelect.value === OTHER;
+      otherInput.hidden = otherLabel.hidden = !other;
+      otherInput.required = other;
+    }
+
+    function show() {
+      const city = citySelect.value === OTHER ? otherInput.value.trim() : citySelect.value;
+      result.value = JSON.stringify({ province: provinceSelect.value, city }, null, 2);
+    }
+  </script>
+</body>
+</html>

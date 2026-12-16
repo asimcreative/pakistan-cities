@@ -1,0 +1,64 @@
+[
+  {
+    "id": 1,
+    "name": "Punjab",
+    "name_ur": "پنجاب",
+    "code": "PB",
+    "iso": "PK-PB",
+    "type": "province",
+    "capital": "Lahore"
+  },
+  {
+    "id": 2,
+    "name": "Sindh",
+    "name_ur": "سندھ",
+    "code": "SD",
+    "iso": "PK-SD",
+    "type": "province",
+    "capital": "Karachi"
+  },
+  {
+    "id": 3,
+    "name": "Khyber Pakhtunkhwa",
+    "name_ur": "خیبر پختونخوا",
+    "code": "KP",
+    "iso": "PK-KP",
+    "type": "province",
+    "capital": "Peshawar"
+  },
+  {
+    "id": 4,
+    "name": "Balochistan",
+    "name_ur": "بلوچستان",
+    "code": "BA",
+    "iso": "PK-BA",
+    "type": "province",
+    "capital": "Quetta"
+  },
+  {
+    "id": 5,
+    "name": "Islamabad Capital Territory",
+    "code": "IS",
+    "iso": "PK-IS",
+    "type": "territory",
+    "capital": "Islamabad"
+  },
+  {
+    "id": 6,
+    "name": "Gilgit-Baltistan",
+    "name_ur": "گلگت بلتستان",
+    "code": "GB",
+    "iso": "PK-GB",
+    "type": "territory",
+    "capital": "Gilgit"
+  },
+  {
+    "id": 7,
+    "name": "Azad Jammu and Kashmir",
+    "name_ur": "آزاد جموں و کشمیر",
+    "code": "AJK",
+    "iso": "PK-JK",
+    "type": "territory",
+    "capital": "Muzaffarabad"
+  }
+]

@@ -1,0 +1,131 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { describe, it } from 'node:test';
+import { compareCities, loadSources, renderAll, root } from '../scripts/lib.mjs';
+
+const { provinces, cities } = loadSources();
+const isoCodes = new Set(provinces.map((p) => p.iso));
+
+describe('provinces', () => {
+  it('has the seven provinces and territories', () => {
+    assert.equal(provinces.length, 7);
+  });
+
+  it('has unique ids, names, codes and ISO codes', () => {
+    for (const key of ['id', 'name', 'code', 'iso']) {
+      const values = provinces.map((p) => p[key]);
+      assert.equal(new Set(values).size, values.length, `duplicate ${key}`);
+    }
+  });
+
+  it('uses ISO 3166-2:PK codes and known types', () => {
+    for (const p of provinces) {
+      assert.match(p.iso, /^PK-[A-Z]{2}$/, p.name);
+      assert.ok(['province', 'territory'].includes(p.type), `${p.name} type`);
+    }
+  });
+
+  it('lists each capital as a city of that province', () => {
+    for (const p of provinces) {
+      assert.ok(
+        cities.some((c) => c.name === p.capital && c.province === p.iso),
+        `${p.capital} missing from ${p.name}`,
+      );
+    }
+  });
+});
+
+describe('cities', () => {
+  it('only has known fields with the right types', () => {
+    for (const c of cities) {
+      assert.deepEqual(
+        Object.keys(c).filter((k) => !['name', 'name_ur', 'province'].includes(k)),
+        [],
+        `${c.name} has unknown fields`,
+      );
+      assert.equal(typeof c.name, 'string');
+      assert.equal(c.name, c.name.trim(), `${c.name} has surrounding spaces`);
+      assert.match(c.name, /^[A-Z][A-Za-z' -]*[a-z]$/, `${c.name} has unexpected characters`);
+    }
+  });
+
+  it('has no duplicate city + province', () => {
+    const seen = new Set();
+
+    for (const c of cities) {
+      const key = `${c.name}|${c.province}`;
+      assert.ok(!seen.has(key), `duplicate: ${c.name} (${c.province})`);
+      seen.add(key);
+    }
+  });
+
+  it('only uses provinces that exist', () => {
+    for (const c of cities) {
+      assert.ok(isoCodes.has(c.province), `${c.name}: unknown province ${c.province}`);
+    }
+  });
+
+  it('is sorted alphabetically by name', () => {
+    for (let i = 1; i < cities.length; i += 1) {
+      assert.ok(
+        compareCities(cities[i - 1], cities[i]) < 0,
+        `"${cities[i - 1].name}" should come after "${cities[i].name}"`,
+      );
+    }
+  });
+
+  it('writes Urdu names in Urdu letters only', () => {
+    // Arabic-script block plus spaces; rejects Arabic kaf/yeh/heh (U+0643,
+    // U+064A, U+0647), which look similar but are not the Urdu letters.
+    for (const item of [...provinces, ...cities]) {
+      if (item.name_ur === undefined) {
+        continue;
+      }
+
+      assert.match(item.name_ur, /^[؀-ۿ]+(?: [؀-ۿ]+)*$/, `${item.name}: ${item.name_ur}`);
+      assert.doesNotMatch(item.name_ur, /[كيه]/, `${item.name}: Arabic letter form in ${item.name_ur}`);
+      assert.equal(item.name_ur, item.name_ur.normalize('NFC'), `${item.name}: not NFC`);
+    }
+  });
+});
+
+describe('built files', () => {
+  for (const [path, expected] of Object.entries(renderAll())) {
+    it(`${path} is in sync with src/`, () => {
+      const actual = readFileSync(new URL(path, root), 'utf8').replace(/\r\n/g, '\n');
+      assert.ok(actual === expected, `${path} is out of date. Run "npm run build".`);
+    });
+  }
+
+  it('cities.json and cities.csv agree on ids and names', () => {
+    const json = JSON.parse(readFileSync(new URL('data/cities.json', root), 'utf8'));
+    const csv = readFileSync(new URL('data/cities.csv', root), 'utf8').trim().split(/\r?\n/).slice(1);
+
+    assert.equal(json.length, cities.length);
+    assert.equal(csv.length, cities.length);
+    json.forEach((city, index) => {
+      assert.equal(city.id, index + 1);
+      assert.ok(csv[index].startsWith(`${city.id},${city.name},`), `CSV row ${index + 1}`);
+    });
+  });
+});
+
+describe('README', () => {
+  const readme = readFileSync(new URL('README.md', root), 'utf8');
+  const withUrdu = cities.filter((c) => c.name_ur !== undefined).length;
+
+  it('states the current totals', () => {
+    assert.ok(readme.includes(`**${cities.length} cities**`), `README should say **${cities.length} cities**`);
+    assert.ok(readme.includes(`cities-${cities.length}-`), 'README badge city count');
+    assert.ok(readme.includes(`Urdu names for ${withUrdu} of the cities`), `README should say ${withUrdu} Urdu names`);
+  });
+
+  it('has the right counts in the province table', () => {
+    for (const p of provinces) {
+      const list = cities.filter((c) => c.province === p.iso);
+      const urdu = list.filter((c) => c.name_ur !== undefined).length;
+      const row = `| ${p.name} | \`${p.code}\` | \`${p.iso}\` | ${p.type} | ${list.length} | ${urdu} |`;
+      assert.ok(readme.includes(row), `README row for ${p.name} should be: ${row}`);
+    }
+  });
+});

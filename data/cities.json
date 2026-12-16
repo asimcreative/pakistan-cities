@@ -1,0 +1,979 @@
+[
+  {
+    "id": 1,
+    "name": "Abbottabad",
+    "name_ur": "ایبٹ آباد",
+    "province": "PK-KP"
+  },
+  {
+    "id": 2,
+    "name": "Ahmedpur East",
+    "province": "PK-PB"
+  },
+  {
+    "id": 3,
+    "name": "Aliabad",
+    "province": "PK-GB"
+  },
+  {
+    "id": 4,
+    "name": "Arifwala",
+    "province": "PK-PB"
+  },
+  {
+    "id": 5,
+    "name": "Athmuqam",
+    "province": "PK-JK"
+  },
+  {
+    "id": 6,
+    "name": "Attock",
+    "name_ur": "اٹک",
+    "province": "PK-PB"
+  },
+  {
+    "id": 7,
+    "name": "Badin",
+    "name_ur": "بدین",
+    "province": "PK-SD"
+  },
+  {
+    "id": 8,
+    "name": "Bagh",
+    "name_ur": "باغ",
+    "province": "PK-JK"
+  },
+  {
+    "id": 9,
+    "name": "Bahawalnagar",
+    "name_ur": "بہاولنگر",
+    "province": "PK-PB"
+  },
+  {
+    "id": 10,
+    "name": "Bahawalpur",
+    "name_ur": "بہاولپور",
+    "province": "PK-PB"
+  },
+  {
+    "id": 11,
+    "name": "Bannu",
+    "name_ur": "بنوں",
+    "province": "PK-KP"
+  },
+  {
+    "id": 12,
+    "name": "Batkhela",
+    "province": "PK-KP"
+  },
+  {
+    "id": 13,
+    "name": "Battagram",
+    "province": "PK-KP"
+  },
+  {
+    "id": 14,
+    "name": "Bhakkar",
+    "name_ur": "بھکر",
+    "province": "PK-PB"
+  },
+  {
+    "id": 15,
+    "name": "Bhalwal",
+    "province": "PK-PB"
+  },
+  {
+    "id": 16,
+    "name": "Bhimber",
+    "name_ur": "بھمبر",
+    "province": "PK-JK"
+  },
+  {
+    "id": 17,
+    "name": "Burewala",
+    "name_ur": "بورے والا",
+    "province": "PK-PB"
+  },
+  {
+    "id": 18,
+    "name": "Chakwal",
+    "name_ur": "چکوال",
+    "province": "PK-PB"
+  },
+  {
+    "id": 19,
+    "name": "Chaman",
+    "name_ur": "چمن",
+    "province": "PK-BA"
+  },
+  {
+    "id": 20,
+    "name": "Charsadda",
+    "name_ur": "چارسدہ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 21,
+    "name": "Chichawatni",
+    "province": "PK-PB"
+  },
+  {
+    "id": 22,
+    "name": "Chilas",
+    "name_ur": "چلاس",
+    "province": "PK-GB"
+  },
+  {
+    "id": 23,
+    "name": "Chiniot",
+    "name_ur": "چنیوٹ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 24,
+    "name": "Chishtian",
+    "province": "PK-PB"
+  },
+  {
+    "id": 25,
+    "name": "Chitral",
+    "name_ur": "چترال",
+    "province": "PK-KP"
+  },
+  {
+    "id": 26,
+    "name": "Dadu",
+    "name_ur": "دادو",
+    "province": "PK-SD"
+  },
+  {
+    "id": 27,
+    "name": "Dadyal",
+    "province": "PK-JK"
+  },
+  {
+    "id": 28,
+    "name": "Daharki",
+    "province": "PK-SD"
+  },
+  {
+    "id": 29,
+    "name": "Dalbandin",
+    "province": "PK-BA"
+  },
+  {
+    "id": 30,
+    "name": "Daska",
+    "name_ur": "ڈسکہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 31,
+    "name": "Dera Bugti",
+    "name_ur": "ڈیرہ بگٹی",
+    "province": "PK-BA"
+  },
+  {
+    "id": 32,
+    "name": "Dera Ghazi Khan",
+    "name_ur": "ڈیرہ غازی خان",
+    "province": "PK-PB"
+  },
+  {
+    "id": 33,
+    "name": "Dera Ismail Khan",
+    "name_ur": "ڈیرہ اسماعیل خان",
+    "province": "PK-KP"
+  },
+  {
+    "id": 34,
+    "name": "Dera Murad Jamali",
+    "province": "PK-BA"
+  },
+  {
+    "id": 35,
+    "name": "Dipalpur",
+    "province": "PK-PB"
+  },
+  {
+    "id": 36,
+    "name": "Dir",
+    "name_ur": "دیر",
+    "province": "PK-KP"
+  },
+  {
+    "id": 37,
+    "name": "Faisalabad",
+    "name_ur": "فیصل آباد",
+    "province": "PK-PB"
+  },
+  {
+    "id": 38,
+    "name": "Gahkuch",
+    "province": "PK-GB"
+  },
+  {
+    "id": 39,
+    "name": "Ghotki",
+    "name_ur": "گھوٹکی",
+    "province": "PK-SD"
+  },
+  {
+    "id": 40,
+    "name": "Gilgit",
+    "name_ur": "گلگت",
+    "province": "PK-GB"
+  },
+  {
+    "id": 41,
+    "name": "Gojra",
+    "name_ur": "گوجرہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 42,
+    "name": "Gujar Khan",
+    "province": "PK-PB"
+  },
+  {
+    "id": 43,
+    "name": "Gujranwala",
+    "name_ur": "گوجرانوالہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 44,
+    "name": "Gujrat",
+    "name_ur": "گجرات",
+    "province": "PK-PB"
+  },
+  {
+    "id": 45,
+    "name": "Gwadar",
+    "name_ur": "گوادر",
+    "province": "PK-BA"
+  },
+  {
+    "id": 46,
+    "name": "Hafizabad",
+    "name_ur": "حافظ آباد",
+    "province": "PK-PB"
+  },
+  {
+    "id": 47,
+    "name": "Hala",
+    "name_ur": "ہالا",
+    "province": "PK-SD"
+  },
+  {
+    "id": 48,
+    "name": "Hangu",
+    "name_ur": "ہنگو",
+    "province": "PK-KP"
+  },
+  {
+    "id": 49,
+    "name": "Haripur",
+    "name_ur": "ہری پور",
+    "province": "PK-KP"
+  },
+  {
+    "id": 50,
+    "name": "Hasan Abdal",
+    "province": "PK-PB"
+  },
+  {
+    "id": 51,
+    "name": "Hasilpur",
+    "province": "PK-PB"
+  },
+  {
+    "id": 52,
+    "name": "Hattian Bala",
+    "province": "PK-JK"
+  },
+  {
+    "id": 53,
+    "name": "Hub",
+    "name_ur": "حب",
+    "province": "PK-BA"
+  },
+  {
+    "id": 54,
+    "name": "Hyderabad",
+    "name_ur": "حیدرآباد",
+    "province": "PK-SD"
+  },
+  {
+    "id": 55,
+    "name": "Islamabad",
+    "name_ur": "اسلام آباد",
+    "province": "PK-IS"
+  },
+  {
+    "id": 56,
+    "name": "Jacobabad",
+    "name_ur": "جیکب آباد",
+    "province": "PK-SD"
+  },
+  {
+    "id": 57,
+    "name": "Jampur",
+    "province": "PK-PB"
+  },
+  {
+    "id": 58,
+    "name": "Jamrud",
+    "province": "PK-KP"
+  },
+  {
+    "id": 59,
+    "name": "Jamshoro",
+    "name_ur": "جامشورو",
+    "province": "PK-SD"
+  },
+  {
+    "id": 60,
+    "name": "Jaranwala",
+    "province": "PK-PB"
+  },
+  {
+    "id": 61,
+    "name": "Jhang",
+    "name_ur": "جھنگ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 62,
+    "name": "Jhelum",
+    "name_ur": "جہلم",
+    "province": "PK-PB"
+  },
+  {
+    "id": 63,
+    "name": "Jiwani",
+    "province": "PK-BA"
+  },
+  {
+    "id": 64,
+    "name": "Kalat",
+    "name_ur": "قلات",
+    "province": "PK-BA"
+  },
+  {
+    "id": 65,
+    "name": "Kamalia",
+    "province": "PK-PB"
+  },
+  {
+    "id": 66,
+    "name": "Kamoke",
+    "province": "PK-PB"
+  },
+  {
+    "id": 67,
+    "name": "Kandhkot",
+    "province": "PK-SD"
+  },
+  {
+    "id": 68,
+    "name": "Karachi",
+    "name_ur": "کراچی",
+    "province": "PK-SD"
+  },
+  {
+    "id": 69,
+    "name": "Karak",
+    "name_ur": "کرک",
+    "province": "PK-KP"
+  },
+  {
+    "id": 70,
+    "name": "Karimabad",
+    "province": "PK-GB"
+  },
+  {
+    "id": 71,
+    "name": "Kashmore",
+    "name_ur": "کشمور",
+    "province": "PK-SD"
+  },
+  {
+    "id": 72,
+    "name": "Kasur",
+    "name_ur": "قصور",
+    "province": "PK-PB"
+  },
+  {
+    "id": 73,
+    "name": "Khairpur",
+    "name_ur": "خیرپور",
+    "province": "PK-SD"
+  },
+  {
+    "id": 74,
+    "name": "Khanewal",
+    "name_ur": "خانیوال",
+    "province": "PK-PB"
+  },
+  {
+    "id": 75,
+    "name": "Khanpur",
+    "province": "PK-PB"
+  },
+  {
+    "id": 76,
+    "name": "Khaplu",
+    "province": "PK-GB"
+  },
+  {
+    "id": 77,
+    "name": "Khar",
+    "province": "PK-KP"
+  },
+  {
+    "id": 78,
+    "name": "Kharan",
+    "name_ur": "خاران",
+    "province": "PK-BA"
+  },
+  {
+    "id": 79,
+    "name": "Kharian",
+    "province": "PK-PB"
+  },
+  {
+    "id": 80,
+    "name": "Khushab",
+    "name_ur": "خوشاب",
+    "province": "PK-PB"
+  },
+  {
+    "id": 81,
+    "name": "Khuzdar",
+    "name_ur": "خضدار",
+    "province": "PK-BA"
+  },
+  {
+    "id": 82,
+    "name": "Kohat",
+    "name_ur": "کوہاٹ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 83,
+    "name": "Kot Addu",
+    "province": "PK-PB"
+  },
+  {
+    "id": 84,
+    "name": "Kotli",
+    "name_ur": "کوٹلی",
+    "province": "PK-JK"
+  },
+  {
+    "id": 85,
+    "name": "Kotri",
+    "name_ur": "کوٹری",
+    "province": "PK-SD"
+  },
+  {
+    "id": 86,
+    "name": "Lahore",
+    "name_ur": "لاہور",
+    "province": "PK-PB"
+  },
+  {
+    "id": 87,
+    "name": "Lakki Marwat",
+    "name_ur": "لکی مروت",
+    "province": "PK-KP"
+  },
+  {
+    "id": 88,
+    "name": "Lala Musa",
+    "province": "PK-PB"
+  },
+  {
+    "id": 89,
+    "name": "Landi Kotal",
+    "name_ur": "لنڈی کوتل",
+    "province": "PK-KP"
+  },
+  {
+    "id": 90,
+    "name": "Larkana",
+    "name_ur": "لاڑکانہ",
+    "province": "PK-SD"
+  },
+  {
+    "id": 91,
+    "name": "Layyah",
+    "name_ur": "لیہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 92,
+    "name": "Lodhran",
+    "name_ur": "لودھراں",
+    "province": "PK-PB"
+  },
+  {
+    "id": 93,
+    "name": "Loralai",
+    "name_ur": "لورالائی",
+    "province": "PK-BA"
+  },
+  {
+    "id": 94,
+    "name": "Mandi Bahauddin",
+    "name_ur": "منڈی بہاؤالدین",
+    "province": "PK-PB"
+  },
+  {
+    "id": 95,
+    "name": "Mansehra",
+    "name_ur": "مانسہرہ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 96,
+    "name": "Mardan",
+    "name_ur": "مردان",
+    "province": "PK-KP"
+  },
+  {
+    "id": 97,
+    "name": "Mastung",
+    "name_ur": "مستونگ",
+    "province": "PK-BA"
+  },
+  {
+    "id": 98,
+    "name": "Matiari",
+    "name_ur": "مٹیاری",
+    "province": "PK-SD"
+  },
+  {
+    "id": 99,
+    "name": "Mehar",
+    "province": "PK-SD"
+  },
+  {
+    "id": 100,
+    "name": "Mian Channu",
+    "province": "PK-PB"
+  },
+  {
+    "id": 101,
+    "name": "Mianwali",
+    "name_ur": "میانوالی",
+    "province": "PK-PB"
+  },
+  {
+    "id": 102,
+    "name": "Mingora",
+    "name_ur": "مینگورہ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 103,
+    "name": "Miramshah",
+    "province": "PK-KP"
+  },
+  {
+    "id": 104,
+    "name": "Mirpur",
+    "name_ur": "میرپور",
+    "province": "PK-JK"
+  },
+  {
+    "id": 105,
+    "name": "Mirpur Khas",
+    "name_ur": "میرپور خاص",
+    "province": "PK-SD"
+  },
+  {
+    "id": 106,
+    "name": "Mithi",
+    "name_ur": "مٹھی",
+    "province": "PK-SD"
+  },
+  {
+    "id": 107,
+    "name": "Moro",
+    "name_ur": "مورو",
+    "province": "PK-SD"
+  },
+  {
+    "id": 108,
+    "name": "Multan",
+    "name_ur": "ملتان",
+    "province": "PK-PB"
+  },
+  {
+    "id": 109,
+    "name": "Muridke",
+    "province": "PK-PB"
+  },
+  {
+    "id": 110,
+    "name": "Murree",
+    "name_ur": "مری",
+    "province": "PK-PB"
+  },
+  {
+    "id": 111,
+    "name": "Muzaffarabad",
+    "name_ur": "مظفرآباد",
+    "province": "PK-JK"
+  },
+  {
+    "id": 112,
+    "name": "Muzaffargarh",
+    "name_ur": "مظفرگڑھ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 113,
+    "name": "Nankana Sahib",
+    "name_ur": "ننکانہ صاحب",
+    "province": "PK-PB"
+  },
+  {
+    "id": 114,
+    "name": "Narowal",
+    "name_ur": "نارووال",
+    "province": "PK-PB"
+  },
+  {
+    "id": 115,
+    "name": "Naushahro Feroze",
+    "province": "PK-SD"
+  },
+  {
+    "id": 116,
+    "name": "Nawabshah",
+    "name_ur": "نوابشاہ",
+    "province": "PK-SD"
+  },
+  {
+    "id": 117,
+    "name": "Nowshera",
+    "name_ur": "نوشہرہ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 118,
+    "name": "Nushki",
+    "name_ur": "نوشکی",
+    "province": "PK-BA"
+  },
+  {
+    "id": 119,
+    "name": "Okara",
+    "name_ur": "اوکاڑہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 120,
+    "name": "Ormara",
+    "province": "PK-BA"
+  },
+  {
+    "id": 121,
+    "name": "Pakpattan",
+    "name_ur": "پاکپتن",
+    "province": "PK-PB"
+  },
+  {
+    "id": 122,
+    "name": "Pallandri",
+    "province": "PK-JK"
+  },
+  {
+    "id": 123,
+    "name": "Panjgur",
+    "name_ur": "پنجگور",
+    "province": "PK-BA"
+  },
+  {
+    "id": 124,
+    "name": "Pano Aqil",
+    "province": "PK-SD"
+  },
+  {
+    "id": 125,
+    "name": "Parachinar",
+    "name_ur": "پاراچنار",
+    "province": "PK-KP"
+  },
+  {
+    "id": 126,
+    "name": "Pasni",
+    "name_ur": "پسنی",
+    "province": "PK-BA"
+  },
+  {
+    "id": 127,
+    "name": "Pattoki",
+    "province": "PK-PB"
+  },
+  {
+    "id": 128,
+    "name": "Peshawar",
+    "name_ur": "پشاور",
+    "province": "PK-KP"
+  },
+  {
+    "id": 129,
+    "name": "Pishin",
+    "name_ur": "پشین",
+    "province": "PK-BA"
+  },
+  {
+    "id": 130,
+    "name": "Qambar",
+    "province": "PK-SD"
+  },
+  {
+    "id": 131,
+    "name": "Quetta",
+    "name_ur": "کوئٹہ",
+    "province": "PK-BA"
+  },
+  {
+    "id": 132,
+    "name": "Rahim Yar Khan",
+    "name_ur": "رحیم یار خان",
+    "province": "PK-PB"
+  },
+  {
+    "id": 133,
+    "name": "Rajanpur",
+    "name_ur": "راجن پور",
+    "province": "PK-PB"
+  },
+  {
+    "id": 134,
+    "name": "Rawalakot",
+    "name_ur": "راولاکوٹ",
+    "province": "PK-JK"
+  },
+  {
+    "id": 135,
+    "name": "Rawalpindi",
+    "name_ur": "راولپنڈی",
+    "province": "PK-PB"
+  },
+  {
+    "id": 136,
+    "name": "Rohri",
+    "name_ur": "روہڑی",
+    "province": "PK-SD"
+  },
+  {
+    "id": 137,
+    "name": "Sadiqabad",
+    "name_ur": "صادق آباد",
+    "province": "PK-PB"
+  },
+  {
+    "id": 138,
+    "name": "Sahiwal",
+    "name_ur": "ساہیوال",
+    "province": "PK-PB"
+  },
+  {
+    "id": 139,
+    "name": "Saidu Sharif",
+    "name_ur": "سیدو شریف",
+    "province": "PK-KP"
+  },
+  {
+    "id": 140,
+    "name": "Sanghar",
+    "name_ur": "سانگھڑ",
+    "province": "PK-SD"
+  },
+  {
+    "id": 141,
+    "name": "Sargodha",
+    "name_ur": "سرگودھا",
+    "province": "PK-PB"
+  },
+  {
+    "id": 142,
+    "name": "Sehwan",
+    "province": "PK-SD"
+  },
+  {
+    "id": 143,
+    "name": "Shahdadkot",
+    "province": "PK-SD"
+  },
+  {
+    "id": 144,
+    "name": "Shakargarh",
+    "province": "PK-PB"
+  },
+  {
+    "id": 145,
+    "name": "Sheikhupura",
+    "name_ur": "شیخوپورہ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 146,
+    "name": "Shigar",
+    "province": "PK-GB"
+  },
+  {
+    "id": 147,
+    "name": "Shikarpur",
+    "name_ur": "شکارپور",
+    "province": "PK-SD"
+  },
+  {
+    "id": 148,
+    "name": "Shujabad",
+    "province": "PK-PB"
+  },
+  {
+    "id": 149,
+    "name": "Sialkot",
+    "name_ur": "سیالکوٹ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 150,
+    "name": "Sibi",
+    "name_ur": "سبی",
+    "province": "PK-BA"
+  },
+  {
+    "id": 151,
+    "name": "Skardu",
+    "name_ur": "سکردو",
+    "province": "PK-GB"
+  },
+  {
+    "id": 152,
+    "name": "Sukkur",
+    "name_ur": "سکھر",
+    "province": "PK-SD"
+  },
+  {
+    "id": 153,
+    "name": "Swabi",
+    "name_ur": "صوابی",
+    "province": "PK-KP"
+  },
+  {
+    "id": 154,
+    "name": "Talagang",
+    "province": "PK-PB"
+  },
+  {
+    "id": 155,
+    "name": "Tando Adam",
+    "name_ur": "ٹنڈو آدم",
+    "province": "PK-SD"
+  },
+  {
+    "id": 156,
+    "name": "Tando Allahyar",
+    "province": "PK-SD"
+  },
+  {
+    "id": 157,
+    "name": "Tando Muhammad Khan",
+    "province": "PK-SD"
+  },
+  {
+    "id": 158,
+    "name": "Tank",
+    "name_ur": "ٹانک",
+    "province": "PK-KP"
+  },
+  {
+    "id": 159,
+    "name": "Taunsa",
+    "province": "PK-PB"
+  },
+  {
+    "id": 160,
+    "name": "Taxila",
+    "name_ur": "ٹیکسلا",
+    "province": "PK-PB"
+  },
+  {
+    "id": 161,
+    "name": "Thatta",
+    "name_ur": "ٹھٹھہ",
+    "province": "PK-SD"
+  },
+  {
+    "id": 162,
+    "name": "Timergara",
+    "name_ur": "تیمرگرہ",
+    "province": "PK-KP"
+  },
+  {
+    "id": 163,
+    "name": "Toba Tek Singh",
+    "name_ur": "ٹوبہ ٹیک سنگھ",
+    "province": "PK-PB"
+  },
+  {
+    "id": 164,
+    "name": "Turbat",
+    "name_ur": "تربت",
+    "province": "PK-BA"
+  },
+  {
+    "id": 165,
+    "name": "Umerkot",
+    "name_ur": "عمرکوٹ",
+    "province": "PK-SD"
+  },
+  {
+    "id": 166,
+    "name": "Usta Muhammad",
+    "province": "PK-BA"
+  },
+  {
+    "id": 167,
+    "name": "Vehari",
+    "name_ur": "وہاڑی",
+    "province": "PK-PB"
+  },
+  {
+    "id": 168,
+    "name": "Wah Cantonment",
+    "province": "PK-PB"
+  },
+  {
+    "id": 169,
+    "name": "Wana",
+    "name_ur": "وانا",
+    "province": "PK-KP"
+  },
+  {
+    "id": 170,
+    "name": "Wazirabad",
+    "province": "PK-PB"
+  },
+  {
+    "id": 171,
+    "name": "Zhob",
+    "name_ur": "ژوب",
+    "province": "PK-BA"
+  },
+  {
+    "id": 172,
+    "name": "Ziarat",
+    "name_ur": "زیارت",
+    "province": "PK-BA"
+  }
+]

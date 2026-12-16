@@ -1,0 +1,173 @@
+id,name,name_ur,province,province_name
+1,Abbottabad,ایبٹ آباد,PK-KP,Khyber Pakhtunkhwa
+2,Ahmedpur East,,PK-PB,Punjab
+3,Aliabad,,PK-GB,Gilgit-Baltistan
+4,Arifwala,,PK-PB,Punjab
+5,Athmuqam,,PK-JK,Azad Jammu and Kashmir
+6,Attock,اٹک,PK-PB,Punjab
+7,Badin,بدین,PK-SD,Sindh
+8,Bagh,باغ,PK-JK,Azad Jammu and Kashmir
+9,Bahawalnagar,بہاولنگر,PK-PB,Punjab
+10,Bahawalpur,بہاولپور,PK-PB,Punjab
+11,Bannu,بنوں,PK-KP,Khyber Pakhtunkhwa
+12,Batkhela,,PK-KP,Khyber Pakhtunkhwa
+13,Battagram,,PK-KP,Khyber Pakhtunkhwa
+14,Bhakkar,بھکر,PK-PB,Punjab
+15,Bhalwal,,PK-PB,Punjab
+16,Bhimber,بھمبر,PK-JK,Azad Jammu and Kashmir
+17,Burewala,بورے والا,PK-PB,Punjab
+18,Chakwal,چکوال,PK-PB,Punjab
+19,Chaman,چمن,PK-BA,Balochistan
+20,Charsadda,چارسدہ,PK-KP,Khyber Pakhtunkhwa
+21,Chichawatni,,PK-PB,Punjab
+22,Chilas,چلاس,PK-GB,Gilgit-Baltistan
+23,Chiniot,چنیوٹ,PK-PB,Punjab
+24,Chishtian,,PK-PB,Punjab
+25,Chitral,چترال,PK-KP,Khyber Pakhtunkhwa
+26,Dadu,دادو,PK-SD,Sindh
+27,Dadyal,,PK-JK,Azad Jammu and Kashmir
+28,Daharki,,PK-SD,Sindh
+29,Dalbandin,,PK-BA,Balochistan
+30,Daska,ڈسکہ,PK-PB,Punjab
+31,Dera Bugti,ڈیرہ بگٹی,PK-BA,Balochistan
+32,Dera Ghazi Khan,ڈیرہ غازی خان,PK-PB,Punjab
+33,Dera Ismail Khan,ڈیرہ اسماعیل خان,PK-KP,Khyber Pakhtunkhwa
+34,Dera Murad Jamali,,PK-BA,Balochistan
+35,Dipalpur,,PK-PB,Punjab
+36,Dir,دیر,PK-KP,Khyber Pakhtunkhwa
+37,Faisalabad,فیصل آباد,PK-PB,Punjab
+38,Gahkuch,,PK-GB,Gilgit-Baltistan
+39,Ghotki,گھوٹکی,PK-SD,Sindh
+40,Gilgit,گلگت,PK-GB,Gilgit-Baltistan
+41,Gojra,گوجرہ,PK-PB,Punjab
+42,Gujar Khan,,PK-PB,Punjab
+43,Gujranwala,گوجرانوالہ,PK-PB,Punjab
+44,Gujrat,گجرات,PK-PB,Punjab
+45,Gwadar,گوادر,PK-BA,Balochistan
+46,Hafizabad,حافظ آباد,PK-PB,Punjab
+47,Hala,ہالا,PK-SD,Sindh
+48,Hangu,ہنگو,PK-KP,Khyber Pakhtunkhwa
+49,Haripur,ہری پور,PK-KP,Khyber Pakhtunkhwa
+50,Hasan Abdal,,PK-PB,Punjab
+51,Hasilpur,,PK-PB,Punjab
+52,Hattian Bala,,PK-JK,Azad Jammu and Kashmir
+53,Hub,حب,PK-BA,Balochistan
+54,Hyderabad,حیدرآباد,PK-SD,Sindh
+55,Islamabad,اسلام آباد,PK-IS,Islamabad Capital Territory
+56,Jacobabad,جیکب آباد,PK-SD,Sindh
+57,Jampur,,PK-PB,Punjab
+58,Jamrud,,PK-KP,Khyber Pakhtunkhwa
+59,Jamshoro,جامشورو,PK-SD,Sindh
+60,Jaranwala,,PK-PB,Punjab
+61,Jhang,جھنگ,PK-PB,Punjab
+62,Jhelum,جہلم,PK-PB,Punjab
+63,Jiwani,,PK-BA,Balochistan
+64,Kalat,قلات,PK-BA,Balochistan
+65,Kamalia,,PK-PB,Punjab
+66,Kamoke,,PK-PB,Punjab
+67,Kandhkot,,PK-SD,Sindh
+68,Karachi,کراچی,PK-SD,Sindh
+69,Karak,کرک,PK-KP,Khyber Pakhtunkhwa
+70,Karimabad,,PK-GB,Gilgit-Baltistan
+71,Kashmore,کشمور,PK-SD,Sindh
+72,Kasur,قصور,PK-PB,Punjab
+73,Khairpur,خیرپور,PK-SD,Sindh
+74,Khanewal,خانیوال,PK-PB,Punjab
+75,Khanpur,,PK-PB,Punjab
+76,Khaplu,,PK-GB,Gilgit-Baltistan
+77,Khar,,PK-KP,Khyber Pakhtunkhwa
+78,Kharan,خاران,PK-BA,Balochistan
+79,Kharian,,PK-PB,Punjab
+80,Khushab,خوشاب,PK-PB,Punjab
+81,Khuzdar,خضدار,PK-BA,Balochistan
+82,Kohat,کوہاٹ,PK-KP,Khyber Pakhtunkhwa
+83,Kot Addu,,PK-PB,Punjab
+84,Kotli,کوٹلی,PK-JK,Azad Jammu and Kashmir
+85,Kotri,کوٹری,PK-SD,Sindh
+86,Lahore,لاہور,PK-PB,Punjab
+87,Lakki Marwat,لکی مروت,PK-KP,Khyber Pakhtunkhwa
+88,Lala Musa,,PK-PB,Punjab
+89,Landi Kotal,لنڈی کوتل,PK-KP,Khyber Pakhtunkhwa
+90,Larkana,لاڑکانہ,PK-SD,Sindh
+91,Layyah,لیہ,PK-PB,Punjab
+92,Lodhran,لودھراں,PK-PB,Punjab
+93,Loralai,لورالائی,PK-BA,Balochistan
+94,Mandi Bahauddin,منڈی بہاؤالدین,PK-PB,Punjab
+95,Mansehra,مانسہرہ,PK-KP,Khyber Pakhtunkhwa
+96,Mardan,مردان,PK-KP,Khyber Pakhtunkhwa
+97,Mastung,مستونگ,PK-BA,Balochistan
+98,Matiari,مٹیاری,PK-SD,Sindh
+99,Mehar,,PK-SD,Sindh
+100,Mian Channu,,PK-PB,Punjab
+101,Mianwali,میانوالی,PK-PB,Punjab
+102,Mingora,مینگورہ,PK-KP,Khyber Pakhtunkhwa
+103,Miramshah,,PK-KP,Khyber Pakhtunkhwa
+104,Mirpur,میرپور,PK-JK,Azad Jammu and Kashmir
+105,Mirpur Khas,میرپور خاص,PK-SD,Sindh
+106,Mithi,مٹھی,PK-SD,Sindh
+107,Moro,مورو,PK-SD,Sindh
+108,Multan,ملتان,PK-PB,Punjab
+109,Muridke,,PK-PB,Punjab
+110,Murree,مری,PK-PB,Punjab
+111,Muzaffarabad,مظفرآباد,PK-JK,Azad Jammu and Kashmir
+112,Muzaffargarh,مظفرگڑھ,PK-PB,Punjab
+113,Nankana Sahib,ننکانہ صاحب,PK-PB,Punjab
+114,Narowal,نارووال,PK-PB,Punjab
+115,Naushahro Feroze,,PK-SD,Sindh
+116,Nawabshah,نوابشاہ,PK-SD,Sindh
+117,Nowshera,نوشہرہ,PK-KP,Khyber Pakhtunkhwa
+118,Nushki,نوشکی,PK-BA,Balochistan
+119,Okara,اوکاڑہ,PK-PB,Punjab
+120,Ormara,,PK-BA,Balochistan
+121,Pakpattan,پاکپتن,PK-PB,Punjab
+122,Pallandri,,PK-JK,Azad Jammu and Kashmir
+123,Panjgur,پنجگور,PK-BA,Balochistan
+124,Pano Aqil,,PK-SD,Sindh
+125,Parachinar,پاراچنار,PK-KP,Khyber Pakhtunkhwa
+126,Pasni,پسنی,PK-BA,Balochistan
+127,Pattoki,,PK-PB,Punjab
+128,Peshawar,پشاور,PK-KP,Khyber Pakhtunkhwa
+129,Pishin,پشین,PK-BA,Balochistan
+130,Qambar,,PK-SD,Sindh
+131,Quetta,کوئٹہ,PK-BA,Balochistan
+132,Rahim Yar Khan,رحیم یار خان,PK-PB,Punjab
+133,Rajanpur,راجن پور,PK-PB,Punjab
+134,Rawalakot,راولاکوٹ,PK-JK,Azad Jammu and Kashmir
+135,Rawalpindi,راولپنڈی,PK-PB,Punjab
+136,Rohri,روہڑی,PK-SD,Sindh
+137,Sadiqabad,صادق آباد,PK-PB,Punjab
+138,Sahiwal,ساہیوال,PK-PB,Punjab
+139,Saidu Sharif,سیدو شریف,PK-KP,Khyber Pakhtunkhwa
+140,Sanghar,سانگھڑ,PK-SD,Sindh
+141,Sargodha,سرگودھا,PK-PB,Punjab
+142,Sehwan,,PK-SD,Sindh
+143,Shahdadkot,,PK-SD,Sindh
+144,Shakargarh,,PK-PB,Punjab
+145,Sheikhupura,شیخوپورہ,PK-PB,Punjab
+146,Shigar,,PK-GB,Gilgit-Baltistan
+147,Shikarpur,شکارپور,PK-SD,Sindh
+148,Shujabad,,PK-PB,Punjab
+149,Sialkot,سیالکوٹ,PK-PB,Punjab
+150,Sibi,سبی,PK-BA,Balochistan
+151,Skardu,سکردو,PK-GB,Gilgit-Baltistan
+152,Sukkur,سکھر,PK-SD,Sindh
+153,Swabi,صوابی,PK-KP,Khyber Pakhtunkhwa
+154,Talagang,,PK-PB,Punjab
+155,Tando Adam,ٹنڈو آدم,PK-SD,Sindh
+156,Tando Allahyar,,PK-SD,Sindh
+157,Tando Muhammad Khan,,PK-SD,Sindh
+158,Tank,ٹانک,PK-KP,Khyber Pakhtunkhwa
+159,Taunsa,,PK-PB,Punjab
+160,Taxila,ٹیکسلا,PK-PB,Punjab
+161,Thatta,ٹھٹھہ,PK-SD,Sindh
+162,Timergara,تیمرگرہ,PK-KP,Khyber Pakhtunkhwa
+163,Toba Tek Singh,ٹوبہ ٹیک سنگھ,PK-PB,Punjab
+164,Turbat,تربت,PK-BA,Balochistan
+165,Umerkot,عمرکوٹ,PK-SD,Sindh
+166,Usta Muhammad,,PK-BA,Balochistan
+167,Vehari,وہاڑی,PK-PB,Punjab
+168,Wah Cantonment,,PK-PB,Punjab
+169,Wana,وانا,PK-KP,Khyber Pakhtunkhwa
+170,Wazirabad,,PK-PB,Punjab
+171,Zhob,ژوب,PK-BA,Balochistan
+172,Ziarat,زیارت,PK-BA,Balochistan
