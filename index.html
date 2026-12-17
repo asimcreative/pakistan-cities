@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pakistan Cities List: Provinces and Cities as JSON, CSV, SQL</title>
+  <meta name="description" content="Free list of 172 Pakistan cities in 7 provinces and territories, with Urdu names, as JSON, CSV and MySQL. Search the list and download it.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <link rel="canonical" href="https://asimcreative.github.io/pakistan-cities/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pakistan Cities List: Provinces and Cities as JSON, CSV, SQL">
+  <meta property="og:description" content="Free list of 172 Pakistan cities in 7 provinces and territories, with Urdu names, as JSON, CSV and MySQL. Search the list and download it.">
+  <meta property="og:url" content="https://asimcreative.github.io/pakistan-cities/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/docs/landing.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Pakistan cities and provinces list (JSON, CSV, MySQL)",
+  "url": "https://asimcreative.github.io/pakistan-cities/",
+  "description": "Free, open-source list of Pakistan's 7 provinces and territories and 172 cities and towns, with ISO 3166-2 codes and Urdu names for 117 cities, as JSON, CSV and MySQL for address forms and province and city dropdowns.",
+  "keywords": ["Pakistan cities list", "Pakistan provinces", "cities of Pakistan JSON", "Urdu city names", "address dropdown"],
+  "spatialCoverage": { "@type": "Place", "name": "Pakistan" },
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "creator": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": ["https://github.com/asimcreative", "https://www.linkedin.com/in/asimcreative"]
+  },
+  "distribution": [
+    { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/cities.json" },
+    { "@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/provinces.json" },
+    { "@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/cities.csv" },
+    { "@type": "DataDownload", "encodingFormat": "application/sql", "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/pakistan_cities.sql" }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How many cities are in this Pakistan cities list?", "acceptedAnswer": { "@type": "Answer", "text": "172 cities and towns in 7 provinces and territories: the provincial capitals, the large cities and a set of well-known towns and district headquarters. It is a selection for address forms, not a complete gazetteer." } },
+    { "@type": "Question", "name": "Where can I get a list of Pakistan cities in JSON?", "acceptedAnswer": { "@type": "Answer", "text": "Download data/cities.json for the cities and data/provinces.json for the provinces from this page or from GitHub, or load them through jsDelivr. The same data is in cities.csv and pakistan_cities.sql." } },
+    { "@type": "Question", "name": "Does it include Urdu city names?", "acceptedAnswer": { "@type": "Answer", "text": "Yes for 117 of the 172 cities, and for every province except Islamabad Capital Territory. The other 55 cities have no Urdu spelling yet; contributions are welcome." } },
+    { "@type": "Question", "name": "How do I build a province and city dropdown?", "acceptedAnswer": { "@type": "Answer", "text": "Group the cities by their province ISO code and refill the city list when the province changes. The dropdown example in the repository is a complete version with no dependencies, and its live demo runs it." } },
+    { "@type": "Question", "name": "Can I use it in Laravel or MySQL?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The repository has a Laravel migration and seeder, and pakistan_cities.sql creates and fills provinces and cities tables in MySQL or MariaDB." } },
+    { "@type": "Question", "name": "Is the data free and official?", "acceptedAnswer": { "@type": "Answer", "text": "It is free under the MIT licence. It is not an official list: the repository does not record a source for each entry, so treat it as a convenient list for address forms and report any mistake you find." } }
+  ]
+}
+  </script>
+  <style>
+    :root { color-scheme: light; --text: #1f2937; --muted: #4b5563; --border: #e5e7eb; --soft: #f3f4f6; --accent: #047857; --accent-soft: #ecfdf5; --pad: clamp(16px, 3vw, 48px); }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--text); background: #fff; }
+    a { color: var(--accent); }
+    header.top, main > section, footer { width: 100%; padding-left: var(--pad); padding-right: var(--pad); }
+    header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; }
+    nav { display: flex; gap: 18px; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .95rem; }
+    nav a:hover { color: var(--accent); }
+    main > section { padding-top: 40px; padding-bottom: 8px; }
+    .hero { background: linear-gradient(180deg, var(--accent-soft), #fff); padding-bottom: 32px !important; }
+    h1 { font-size: clamp(1.7rem, 3.2vw, 2.6rem); line-height: 1.2; margin: 0 0 14px; }
+    h2 { font-size: clamp(1.3rem, 2vw, 1.7rem); margin: 0 0 14px; }
+    h3 { font-size: 1.05rem; margin: 0 0 6px; }
+    .lead { font-size: 1.12rem; color: var(--muted); margin: 0 0 22px; }
+    .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+    .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--accent); text-decoration: none; font-weight: 600; font-size: .95rem; }
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn:not(.primary) { background: #fff; color: var(--accent); }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+    .stat b { display: block; font-size: 1.7rem; color: var(--accent); line-height: 1.2; }
+    .stat span { color: var(--muted); font-size: .92rem; }
+    #search { display: block; width: 100%; padding: 12px 14px; font-size: 1rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 12px; }
+    #search:focus, .chip:focus-visible { outline: 3px solid #a7f3d0; outline-offset: 1px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip { border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .9rem; cursor: pointer; color: var(--text); }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    #count { color: var(--muted); font-size: .92rem; margin: 0 0 12px; }
+    #cities { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    #cities li { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+    #cities .en { font-weight: 600; }
+    #cities .ur { font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Urdu Typesetting", serif; direction: rtl; text-align: right; color: var(--text); line-height: 1.9; }
+    #cities .ur.none { font-family: inherit; direction: ltr; text-align: left; color: #9ca3af; font-size: .85rem; }
+    #cities .prov { font-size: .8rem; color: var(--muted); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { background: var(--soft); font-weight: 600; }
+    td.num, th.num { text-align: right; }
+    tr:last-child td { border-bottom: 0; }
+    .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; background: #fff; }
+    .card p { margin: 0 0 10px; color: var(--muted); }
+    .code-grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 640px), 1fr)); }
+    pre { margin: 0; background: #0f172a; color: #e2e8f0; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .86rem; line-height: 1.55; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    p code, li code, td code { background: var(--soft); padding: 1px 5px; border-radius: 4px; font-size: .9em; }
+    .note { color: var(--muted); font-size: .92rem; }
+    ul.plain { margin: 0; padding-left: 20px; }
+    ul.plain li { margin-bottom: 8px; }
+    .faq { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+    #more { margin-top: 14px; }
+    .faq .card p { color: var(--text); margin: 0; }
+    footer { margin-top: 40px; padding-top: 22px; padding-bottom: 28px; border-top: 1px solid var(--border); color: var(--muted); font-size: .92rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./">pakistan-cities</a>
+    <nav aria-label="Sections">
+      <a href="#browse">Browse</a>
+      <a href="#provinces">Provinces</a>
+      <a href="#download">Download</a>
+      <a href="#usage">Usage</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/asimcreative/pakistan-cities">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Pakistan cities list: provinces and cities as JSON, CSV and MySQL</h1>
+      <p class="lead">pakistan-cities is a free, open-source list of Pakistan's <strong data-stat="provinces">7</strong> provinces and territories and <strong data-stat="cities">172</strong> cities, with Urdu names, for developers building checkout forms and address dropdowns. It is built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> and released under the MIT licence.</p>
+      <div class="buttons">
+        <a class="btn primary" href="data/cities.json" download>Download cities.json</a>
+        <a class="btn" href="data/cities.csv" download>cities.csv</a>
+        <a class="btn" href="data/pakistan_cities.sql" download>pakistan_cities.sql</a>
+        <a class="btn" href="examples/dropdown.html">Try the dropdown demo</a>
+        <a class="btn" href="https://github.com/asimcreative/pakistan-cities">View on GitHub</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-stat="provinces">7</b><span>provinces and territories</span></div>
+        <div class="stat"><b data-stat="cities">172</b><span>cities and towns</span></div>
+        <div class="stat"><b data-stat="urdu">117</b><span>cities with an Urdu name</span></div>
+        <div class="stat"><b>3</b><span>formats: JSON, CSV, MySQL</span></div>
+      </div>
+    </section>
+
+    <section id="browse" aria-labelledby="browse-h">
+      <h2 id="browse-h">Search the list</h2>
+      <label for="search" class="note">Search by English or Urdu name</label>
+      <input id="search" type="search" placeholder="e.g. Karachi, Hyderabad, لاہور" autocomplete="off">
+      <div class="chips" id="chips" role="group" aria-label="Filter by province"></div>
+      <p id="count" aria-live="polite">Loading the list…</p>
+      <ul id="cities"></ul>
+      <button type="button" class="btn" id="more" hidden>Show all cities</button>
+      <noscript><p>The search needs JavaScript. You can read the full list in <a href="data/cities.json">cities.json</a> or <a href="data/cities.csv">cities.csv</a>.</p></noscript>
+    </section>
+
+    <section id="provinces" aria-labelledby="prov-h">
+      <h2 id="prov-h">Provinces and territories</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Province / territory</th><th>Urdu</th><th>Code</th><th>ISO 3166-2</th><th>Type</th><th>Capital</th><th class="num">Cities</th><th class="num">With Urdu name</th></tr></thead>
+          <tbody id="prov-body"><tr><td colspan="8">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="download" aria-labelledby="dl-h">
+      <h2 id="dl-h">Download</h2>
+      <div class="grid">
+        <div class="card"><h3>cities.json</h3><p>Every city with <code>id</code>, <code>name</code>, <code>name_ur</code> (when known) and the province ISO code, sorted alphabetically.</p><a href="data/cities.json" download>Download</a></div>
+        <div class="card"><h3>provinces.json</h3><p>Provinces and territories with Urdu name, short code, ISO 3166-2 code, type and capital.</p><a href="data/provinces.json" download>Download</a></div>
+        <div class="card"><h3>cities.csv</h3><p>The cities as UTF-8 CSV with a header row and the province name. In Excel use Data &gt; From Text/CSV and choose UTF-8.</p><a href="data/cities.csv" download>Download</a></div>
+        <div class="card"><h3>pakistan_cities.sql</h3><p>Creates and fills <code>provinces</code> and <code>cities</code> tables (InnoDB, <code>utf8mb4</code>) in MySQL or MariaDB. It stops if the tables already exist.</p><a href="data/pakistan_cities.sql" download>Download</a></div>
+      </div>
+      <p class="note">Or load the files from jsDelivr: <code>https://cdn.jsdelivr.net/gh/asimcreative/pakistan-cities@main/data/cities.json</code>. Replace <code>@main</code> with a release tag to pin a version.</p>
+    </section>
+
+    <section id="usage" aria-labelledby="use-h">
+      <h2 id="use-h">Usage</h2>
+      <div class="code-grid">
+        <div>
+          <h3>JavaScript / TypeScript</h3>
+<pre><code>import provinces from './data/provinces.json';
+import cities from './data/cities.json';
+
+// Cities for one province, already sorted
+const sindh = cities.filter((city) =&gt; city.province === 'PK-SD');
+
+// Group once for a dependent dropdown
+const byProvince = Object.groupBy(cities, (city) =&gt; city.province);
+
+// Look up a province from a city
+const lahore = cities.find((city) =&gt; city.name === 'Lahore');
+provinces.find((p) =&gt; p.iso === lahore?.province)?.name; // 'Punjab'</code></pre>
+        </div>
+        <div>
+          <h3>Laravel</h3>
+<pre><code># Copy the migration and seeder from examples/laravel/,
+# and the JSON files to database/data/pakistan/
+php artisan migrate
+php artisan db:seed --class=PakistanCitiesSeeder
+
+// A validation rule for a checkout form
+'city' =&gt; ['required', Rule::exists('cities', 'name')
+    -&gt;where('province_id', $request-&gt;integer('province_id'))],</code></pre>
+        </div>
+        <div>
+          <h3>MySQL / MariaDB</h3>
+<pre><code>mysql -u root my_database &lt; data/pakistan_cities.sql
+
+SELECT c.name, c.name_ur
+FROM cities c
+JOIN provinces p ON p.id = c.province_id
+WHERE p.code = 'KP'
+ORDER BY c.name;</code></pre>
+        </div>
+        <div>
+          <h3>Province to city dropdown</h3>
+          <p class="card"><a href="examples/dropdown.html">examples/dropdown.html</a> is a complete dependent dropdown in plain HTML with no dependencies, including an "Other" option for towns that are not listed. <a href="examples/dropdown.html">Open the live demo</a> or view its source to copy it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h">What this list is, and is not</h2>
+      <ul class="plain">
+        <li><strong>A selection, not a complete gazetteer.</strong> It has the provincial capitals, the large cities and a set of well-known towns and district headquarters. A checkout form should still let people type a town that is not listed.</li>
+        <li><strong>Urdu names are incomplete.</strong> <span data-stat="urdu">117</span> cities have an Urdu name and <span data-stat="missing">55</span> do not have one yet.</li>
+        <li><strong>No recorded source.</strong> The repository does not record where each entry or spelling came from, and it has not been compared line by line with an official list. Treat it as a convenient list for address forms, not an authoritative reference.</li>
+        <li><strong>Corrections are welcome.</strong> If you spot a wrong province, a misspelling or a missing town, please <a href="https://github.com/asimcreative/pakistan-cities/issues">open an issue</a> or a pull request.</li>
+      </ul>
+    </section>
+
+    <section id="faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">FAQ</h2>
+      <div class="faq">
+        <div class="card"><h3>How many cities are in this Pakistan cities list?</h3><p>172 cities and towns in 7 provinces and territories: the provincial capitals, the large cities and a set of well-known towns and district headquarters. It is a selection for address forms, not a complete gazetteer.</p></div>
+        <div class="card"><h3>Where can I get a list of Pakistan cities in JSON?</h3><p>Download <code>data/cities.json</code> for the cities and <code>data/provinces.json</code> for the provinces from this page or from GitHub, or load them through jsDelivr. The same data is in <code>cities.csv</code> and <code>pakistan_cities.sql</code>.</p></div>
+        <div class="card"><h3>Does it include Urdu city names?</h3><p>Yes for 117 of the 172 cities, and for every province except Islamabad Capital Territory. The other 55 cities have no Urdu spelling yet; contributions are welcome.</p></div>
+        <div class="card"><h3>How do I build a province and city dropdown?</h3><p>Group the cities by their province ISO code and refill the city list when the province changes. The dropdown example in the repository is a complete version with no dependencies, and its live demo runs it.</p></div>
+        <div class="card"><h3>Can I use it in Laravel or MySQL?</h3><p>Yes. The repository has a Laravel migration and seeder, and <code>pakistan_cities.sql</code> creates and fills <code>provinces</code> and <code>cities</code> tables in MySQL or MariaDB.</p></div>
+        <div class="card"><h3>Is the data free and official?</h3><p>It is free under the MIT licence. It is not an official list: the repository does not record a source for each entry, so treat it as a convenient list for address forms and report any mistake you find.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> · MIT licence</span>
+    <span><a href="https://github.com/asimcreative/pakistan-cities">Source on GitHub</a> · <a href="https://asimcreative.github.io/">More free tools</a></span>
+  </footer>
+
+  <script>
+    (async () => {
+      const count = document.getElementById('count');
+      try {
+        const [provinces, cities] = await Promise.all([
+          fetch('data/provinces.json').then((r) => r.json()),
+          fetch('data/cities.json').then((r) => r.json()),
+        ]);
+        const withUrdu = cities.filter((c) => c.name_ur).length;
+        const stats = { provinces: provinces.length, cities: cities.length, urdu: withUrdu, missing: cities.length - withUrdu };
+        document.querySelectorAll('[data-stat]').forEach((el) => { el.textContent = stats[el.dataset.stat]; });
+        const byIso = Object.fromEntries(provinces.map((p) => [p.iso, p]));
+
+        // Province table
+        const body = document.getElementById('prov-body');
+        body.textContent = '';
+        for (const p of provinces) {
+          const inP = cities.filter((c) => c.province === p.iso);
+          const tr = document.createElement('tr');
+          const cells = [p.name, p.name_ur || '—', p.code, p.iso, p.type, p.capital || '—', inP.length, inP.filter((c) => c.name_ur).length];
+          cells.forEach((v, i) => {
+            const td = document.createElement('td');
+            td.textContent = v;
+            if (i === 1 && p.name_ur) { td.lang = 'ur'; td.dir = 'rtl'; }
+            if (i >= 6) td.className = 'num';
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        }
+
+        // Province filter chips
+        const chips = document.getElementById('chips');
+        let active = '';
+        const makeChip = (label, iso) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'chip'; b.textContent = label;
+          b.setAttribute('aria-pressed', String(iso === active));
+          b.addEventListener('click', () => {
+            active = iso;
+            chips.querySelectorAll('.chip').forEach((c) => c.setAttribute('aria-pressed', 'false'));
+            b.setAttribute('aria-pressed', 'true');
+            render();
+          });
+          chips.appendChild(b);
+        };
+        makeChip('All', '');
+        provinces.forEach((p) => makeChip(p.name, p.iso));
+
+        // City list
+        const list = document.getElementById('cities');
+        const more = document.getElementById('more');
+        const PREVIEW = 40;
+        let showAll = false;
+        more.addEventListener('click', () => { showAll = true; render(); });
+        const search = document.getElementById('search');
+        const render = () => {
+          const q = search.value.trim().toLowerCase();
+          const rows = cities.filter((c) => (!active || c.province === active) &&
+            (!q || c.name.toLowerCase().includes(q) || (c.name_ur || '').includes(search.value.trim())));
+          list.textContent = '';
+          const frag = document.createDocumentFragment();
+          const limited = !showAll && !q && !active && rows.length > PREVIEW;
+          more.hidden = !limited;
+          if (limited) more.textContent = `Show all ${rows.length} cities`;
+          for (const c of limited ? rows.slice(0, PREVIEW) : rows) {
+            const li = document.createElement('li');
+            const en = document.createElement('span'); en.className = 'en'; en.textContent = c.name;
+            const ur = document.createElement('span');
+            if (c.name_ur) { ur.className = 'ur'; ur.lang = 'ur'; ur.textContent = c.name_ur; }
+            else { ur.className = 'ur none'; ur.textContent = 'No Urdu name yet'; }
+            const pr = document.createElement('span'); pr.className = 'prov'; pr.textContent = `${byIso[c.province]?.name || c.province} · ${c.province}`;
+            li.append(en, ur, pr);
+            frag.appendChild(li);
+          }
+          list.appendChild(frag);
+          count.textContent = limited ? `Showing ${PREVIEW} of ${cities.length} cities` : `${rows.length} of ${cities.length} cities`;
+        };
+        search.addEventListener('input', render);
+        render();
+      } catch (e) {
+        count.textContent = 'Could not load the data files. Download cities.json or cities.csv from the links above.';
+      }
+    })();
+  </script>
+</body>
+</html>

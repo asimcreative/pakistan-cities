@@ -137,3 +137,25 @@ describe('README', () => {
     }
   });
 });
+
+describe('landing page', () => {
+  const html = readFileSync(new URL('index.html', root), 'utf8');
+  const withUrdu = cities.filter((c) => c.name_ur !== undefined).length;
+  const missing = cities.length - withUrdu;
+
+  it('states the current totals in the static text and FAQ', () => {
+    assert.ok(html.includes(`<b data-stat="cities">${cities.length}</b>`), 'cities stat');
+    assert.ok(html.includes(`<b data-stat="provinces">${provinces.length}</b>`), 'provinces stat');
+    assert.ok(html.includes(`<b data-stat="urdu">${withUrdu}</b>`), 'Urdu stat');
+    assert.ok(html.includes(`${cities.length} Pakistan cities in ${provinces.length} provinces and territories`), 'meta description');
+    assert.ok(html.includes(`Urdu names for ${withUrdu} cities`), 'JSON-LD description');
+    assert.ok(html.includes(`Yes for ${withUrdu} of the ${cities.length} cities`), 'Urdu FAQ answer');
+    assert.ok(html.includes(`The other ${missing} cities have no Urdu spelling yet`), 'missing Urdu FAQ answer');
+  });
+
+  it('has the same questions in the visible FAQ and the FAQPage data', () => {
+    const ld = JSON.parse(html.match(/<script type="application\/ld\+json">\s*(\{\s*"@context": "https:\/\/schema.org",\s*"@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
+    const visible = [...html.matchAll(/<div class="card"><h3>([^<]+)<\/h3>/g)].map((m) => m[1]).filter((q) => q.endsWith('?'));
+    assert.deepEqual(ld.mainEntity.map((q) => q.name), visible);
+  });
+});
