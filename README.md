@@ -2,10 +2,7 @@
 
 Pakistan's provinces, territories and cities as JSON, CSV and MySQL, ready for checkout forms and address dropdowns.
 
-[![CI](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Data: JSON | CSV | SQL](https://img.shields.io/badge/data-JSON%20%7C%20CSV%20%7C%20SQL-informational.svg)](data)
-[![Cities: 172](https://img.shields.io/badge/cities-172-brightgreen.svg)](data/cities.json)
+[![CI](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Data: JSON | CSV | SQL](https://img.shields.io/badge/data-JSON%20%7C%20CSV%20%7C%20SQL-informational.svg)](data) [![Cities: 172](https://img.shields.io/badge/cities-172-brightgreen.svg)](data/cities.json)
 
 **Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html**
 
