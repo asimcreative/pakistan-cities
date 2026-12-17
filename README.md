@@ -4,7 +4,7 @@ pakistan-cities is a free, open-source list of Pakistan's 7 provinces and territ
 
 [![CI](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Data: JSON | CSV | SQL](https://img.shields.io/badge/data-JSON%20%7C%20CSV%20%7C%20SQL-informational.svg)](data) [![Cities: 172](https://img.shields.io/badge/cities-172-brightgreen.svg)](data/cities.json)
 
-**Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html** · **Download:** [`cities.json`](data/cities.json), [`cities.csv`](data/cities.csv), [`pakistan_cities.sql`](data/pakistan_cities.sql)
+**Website:** search the full list and download it at **https://asimcreative.github.io/pakistan-cities/** · **Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html** · **Download:** [`cities.json`](data/cities.json), [`cities.csv`](data/cities.csv), [`pakistan_cities.sql`](data/pakistan_cities.sql)
 
 [![Pakistan province and city dropdown demo: Sindh and Karachi selected, the JSON the form sends, and download links for the data files](docs/screenshot.webp)](https://asimcreative.github.io/pakistan-cities/examples/dropdown.html)
 
