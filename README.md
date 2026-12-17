@@ -1,10 +1,12 @@
-# pakistan-cities
+# Pakistan Cities List: provinces and cities of Pakistan as JSON, CSV and MySQL
 
-Pakistan's provinces, territories and cities as JSON, CSV and MySQL, ready for checkout forms and address dropdowns.
+pakistan-cities is a free, open-source list of Pakistan's 7 provinces and territories and 172 cities, with Urdu names, for developers building checkout forms and address dropdowns. It gives you the same data as JSON, CSV and a MySQL file, plus a Laravel seeder and a province-to-city dropdown example, and is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
 
 [![CI](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/pakistan-cities/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Data: JSON | CSV | SQL](https://img.shields.io/badge/data-JSON%20%7C%20CSV%20%7C%20SQL-informational.svg)](data) [![Cities: 172](https://img.shields.io/badge/cities-172-brightgreen.svg)](data/cities.json)
 
-**Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html**
+**Live demo:** try the province → city dropdown at **https://asimcreative.github.io/pakistan-cities/examples/dropdown.html** · **Download:** [`cities.json`](data/cities.json), [`cities.csv`](data/cities.csv), [`pakistan_cities.sql`](data/pakistan_cities.sql)
+
+[![Pakistan province and city dropdown demo: Sindh and Karachi selected, the JSON the form sends, and download links for the data files](docs/screenshot.webp)](https://asimcreative.github.io/pakistan-cities/examples/dropdown.html)
 
 Every address form in Pakistan needs a province dropdown and a city list, and most projects end up typing one by hand. This repository gives you a ready-made starting list in the format your stack already uses. All formats are built from one source file, so they always match each other.
 
@@ -20,6 +22,7 @@ Every address form in Pakistan needs a province dropdown and a city list, and mo
   - [MySQL](#mysql)
   - [CSV](#csv)
 - [Notes on the data](#notes-on-the-data)
+- [FAQ](#faq)
 - [Contributing](#contributing)
 - [License](#license)
 
@@ -177,6 +180,32 @@ The CSV is UTF-8 without a byte order mark. In Excel, open it with **Data > From
 - **Urdu spellings.** Some Urdu names are written with or without a space, for example فیصل آباد. Each city has one spelling. `name_ur` is left out where no spelling has been added yet.
 - **Ids.** Province ids are fixed. City ids follow alphabetical order and are assigned at build time, so adding a city can change the ids of the cities after it. If you store city ids, keep your own copy (as the Laravel seeder does) and match on `name` + `province` when you update.
 - **No coordinates or population.** These are left out on purpose, to keep the dataset small and easy to check.
+
+## FAQ
+
+### How many cities are in this Pakistan cities list?
+
+172 cities and towns in 7 provinces and territories: the provincial capitals, the large cities and a set of well-known towns and district headquarters. It is a selection for address forms, not a complete gazetteer (see [What this list is, and is not](#what-this-list-is-and-is-not)).
+
+### Where can I get a list of Pakistan cities in JSON?
+
+Use [`data/cities.json`](data/cities.json) for the cities and [`data/provinces.json`](data/provinces.json) for the provinces, or load them through jsDelivr as shown under [Usage](#usage). The same data is in [`data/cities.csv`](data/cities.csv) and [`data/pakistan_cities.sql`](data/pakistan_cities.sql).
+
+### Does it include Urdu city names?
+
+Yes for 117 of the 172 cities, and for every province except Islamabad Capital Territory. The other 55 cities have no Urdu spelling yet; contributions are welcome.
+
+### How do I build a province and city dropdown?
+
+Group the cities by their `province` ISO code and refill the city list when the province changes. [`examples/dropdown.html`](examples/dropdown.html) is a complete example with no dependencies, and the [live demo](https://asimcreative.github.io/pakistan-cities/examples/dropdown.html) runs it.
+
+### Can I use it in Laravel or MySQL?
+
+Yes. [`examples/laravel/`](examples/laravel) has a migration and a seeder, and [`data/pakistan_cities.sql`](data/pakistan_cities.sql) creates and fills `provinces` and `cities` tables in MySQL or MariaDB.
+
+### Is the data free and official?
+
+It is free under the MIT licence. It is not an official list: the repository does not record a source for each entry, so treat it as a convenient list for address forms and report any mistake you find.
 
 ## Contributing
 
