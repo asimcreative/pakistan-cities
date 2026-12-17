@@ -3,13 +3,150 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Province and city dropdown - pakistan-cities example</title>
+  <title>Pakistan Cities List: Province and City Dropdown Demo</title>
+  <meta name="description" content="Free list of 172 Pakistan cities in 7 provinces and territories as JSON, CSV and MySQL, with Urdu names. Try the dependent province and city dropdown.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <link rel="canonical" href="https://asimcreative.github.io/pakistan-cities/examples/dropdown.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pakistan Cities List: Province and City Dropdown Demo">
+  <meta property="og:description" content="Free list of 172 Pakistan cities in 7 provinces and territories as JSON, CSV and MySQL, with Urdu names. Try the dependent province and city dropdown.">
+  <meta property="og:url" content="https://asimcreative.github.io/pakistan-cities/examples/dropdown.html">
+  <meta property="og:image" content="https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/docs/screenshot.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Pakistan cities and provinces list (JSON, CSV, MySQL)",
+  "url": "https://asimcreative.github.io/pakistan-cities/examples/dropdown.html",
+  "description": "Free, open-source list of Pakistan's 7 provinces and territories and 172 cities and towns, with ISO 3166-2 codes and Urdu names for 117 cities, as JSON, CSV and MySQL for address forms and province and city dropdowns.",
+  "keywords": [
+    "Pakistan cities list",
+    "Pakistan provinces",
+    "cities of Pakistan JSON",
+    "Urdu city names",
+    "address dropdown"
+  ],
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Pakistan"
+  },
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT",
+  "codeRepository": "https://github.com/asimcreative/pakistan-cities",
+  "creator": {
+    "@type": "Person",
+    "name": "Muhammad Asim Saleem",
+    "url": "https://www.asimsaleem.dev",
+    "sameAs": [
+      "https://github.com/asimcreative",
+      "https://www.linkedin.com/in/asimcreative"
+    ]
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/cities.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/json",
+      "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/provinces.json"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/cities.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/sql",
+      "contentUrl": "https://raw.githubusercontent.com/asimcreative/pakistan-cities/main/data/pakistan_cities.sql"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How many cities are in this Pakistan cities list?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "172 cities and towns in 7 provinces and territories: the provincial capitals, the large cities and a set of well-known towns and district headquarters. It is a selection for address forms, not a complete gazetteer, so a form should still let people type a town that is not listed."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which formats can I download?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "JSON (provinces.json and cities.json), CSV and a MySQL / MariaDB file with CREATE TABLE and INSERT statements. The repository also has a Laravel migration and seeder. All formats are built from one source file, so they always match."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I make a province and city dropdown?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Load provinces.json and cities.json, group the cities by their province ISO code, and refill the city list when the province changes. This page is a complete working example with no dependencies: view its source to copy it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it include Urdu city names?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes for 117 of the 172 cities, and for every province except Islamabad Capital Territory. The rest have no Urdu spelling yet, and corrections or additions are welcome on GitHub."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the data free to use, and is it official?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is free under the MIT licence. It is not an official list: the repository does not record a source for each entry, so treat it as a convenient list for address forms and report any mistake you find."
+      }
+    }
+  ]
+}
+  </script>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 3rem auto; padding: 0 1rem; color: #1f2937; }
+    :root { color-scheme: light; --text: #1f2937; --muted: #4b5563; --border: #e5e7eb; --soft: #f3f4f6; --accent: #047857; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; margin: 0; color: var(--text); line-height: 1.6; }
+    /* Full width with side padding only. */
+    .wrap { padding-inline: clamp(16px, 3vw, 48px); }
+    header.site { border-bottom: 1px solid var(--border); padding-block: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    header.site a { color: var(--text); font-weight: 600; text-decoration: none; }
+    header.site nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    header.site nav a { font-weight: 400; color: var(--muted); }
+    h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.15; margin: 32px 0 10px; }
+    .lead { color: var(--muted); font-size: 18px; margin: 0 0 24px; max-width: 80ch; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px clamp(20px, 3vw, 48px); align-items: start; }
+    .card { border: 1px solid var(--border); border-radius: 12px; padding: 20px; min-width: 0; }
+    .card h2, section h2 { font-size: 22px; margin: 0 0 8px; }
     label { display: block; margin-top: 1rem; font-weight: 600; }
-    select, input { display: block; width: 100%; margin-top: 0.35rem; padding: 0.5rem; font: inherit; box-sizing: border-box; }
+    select, input { display: block; width: 100%; margin-top: 0.35rem; padding: 0.5rem; font: inherit; }
     [hidden] { display: none; }
-    output { display: block; margin-top: 1.5rem; padding: 0.75rem; background: #f3f4f6; white-space: pre; font-family: ui-monospace, monospace; }
+    output { display: block; margin-top: 0.75rem; padding: 0.75rem; background: var(--soft); white-space: pre; overflow-x: auto; font-family: ui-monospace, monospace; min-height: 5.5em; }
+    .downloads { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
+    .downloads a { display: inline-block; padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; color: var(--accent); text-decoration: none; }
+    .info { margin-top: 32px; }
+    section p, details p, td { color: var(--muted); }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--border); }
+    td.n, th:last-child { text-align: end; }
+    .table-wrap { overflow-x: auto; }
+    details { border: 1px solid var(--border); border-radius: 10px; padding: 2px 14px; margin-bottom: 8px; }
+    summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+    a { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); margin-top: 32px; padding-block: 18px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -18,25 +155,95 @@
     for example:  npx serve .   or   python -m http.server
     then open http://localhost:<port>/examples/dropdown.html
   -->
-  <h1>Shipping address</h1>
+  <header class="site wrap">
+    <a href="https://github.com/asimcreative/pakistan-cities">pakistan-cities</a>
+    <nav aria-label="Main"><a href="#about">About the data</a> <a href="#faq">FAQ</a> <a href="https://github.com/asimcreative/pakistan-cities">GitHub</a></nav>
+  </header>
 
-  <form id="address">
-    <label for="province">Province / territory</label>
-    <select id="province" name="province" required>
-      <option value="">Loading...</option>
-    </select>
+  <main class="wrap">
+    <h1>Pakistan Cities List: Province and City Dropdown</h1>
+    <p class="lead">pakistan-cities is a free, open-source list of Pakistan's 7 provinces and territories and 172 cities as JSON, CSV and MySQL, for checkout forms and address dropdowns. Pick a province below and the city list fills from the same JSON files you can download.</p>
 
-    <label for="city">City</label>
-    <select id="city" name="city" required disabled>
-      <option value="">Select a province first</option>
-    </select>
+    <div class="grid">
+      <form id="address" class="card">
+        <h2>Shipping address</h2>
+        <label for="province">Province / territory</label>
+        <select id="province" name="province" required>
+          <option value="">Loading...</option>
+        </select>
 
-    <!-- The list is not exhaustive, so let people type a town that is missing. -->
-    <label for="city-other" hidden>City name</label>
-    <input id="city-other" name="city_other" hidden>
+        <label for="city">City</label>
+        <select id="city" name="city" required disabled>
+          <option value="">Select a province first</option>
+        </select>
 
-    <output id="result"></output>
-  </form>
+        <!-- The list is not exhaustive, so let people type a town that is missing. -->
+        <label for="city-other" hidden>City name</label>
+        <input id="city-other" name="city_other" hidden>
+      </form>
+
+      <div class="card">
+        <h2>Selected value</h2>
+        <p>What the form would send, as JSON:</p>
+        <output id="result" form="address"></output>
+        <h2 style="margin-top: 20px">Download the data</h2>
+        <ul class="downloads">
+          <li><a href="../data/cities.json">cities.json</a></li>
+          <li><a href="../data/provinces.json">provinces.json</a></li>
+          <li><a href="../data/cities.csv">cities.csv</a></li>
+          <li><a href="../data/pakistan_cities.sql">pakistan_cities.sql</a></li>
+          <li><a href="https://github.com/asimcreative/pakistan-cities/tree/main/examples/laravel">Laravel seeder</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid info">
+      <section id="about" aria-labelledby="about-title">
+        <h2 id="about-title">About the data</h2>
+        <p>The list has the provincial capitals, the large cities and a set of well-known towns and district headquarters, each with its province's ISO 3166-2 code. Urdu names are included for 117 cities. It is a selection for address forms, not a complete gazetteer.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Province / territory</th><th scope="col">ISO 3166-2</th><th scope="col">Cities</th></tr></thead>
+            <tbody>
+              <tr><td>Punjab</td><td>PK-PB</td><td class="n">68</td></tr>
+              <tr><td>Sindh</td><td>PK-SD</td><td class="n">34</td></tr>
+              <tr><td>Khyber Pakhtunkhwa</td><td>PK-KP</td><td class="n">28</td></tr>
+              <tr><td>Balochistan</td><td>PK-BA</td><td class="n">23</td></tr>
+              <tr><td>Islamabad Capital Territory</td><td>PK-IS</td><td class="n">1</td></tr>
+              <tr><td>Gilgit-Baltistan</td><td>PK-GB</td><td class="n">8</td></tr>
+              <tr><td>Azad Jammu and Kashmir</td><td>PK-JK</td><td class="n">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <details>
+          <summary>How many cities are in this Pakistan cities list?</summary>
+          <p>172 cities and towns in 7 provinces and territories: the provincial capitals, the large cities and a set of well-known towns and district headquarters. It is a selection for address forms, not a complete gazetteer, so a form should still let people type a town that is not listed.</p>
+        </details>
+        <details>
+          <summary>Which formats can I download?</summary>
+          <p>JSON (<code>provinces.json</code> and <code>cities.json</code>), CSV and a MySQL / MariaDB file with <code>CREATE TABLE</code> and <code>INSERT</code> statements. The repository also has a Laravel migration and seeder. All formats are built from one source file, so they always match.</p>
+        </details>
+        <details>
+          <summary>How do I make a province and city dropdown?</summary>
+          <p>Load <code>provinces.json</code> and <code>cities.json</code>, group the cities by their <code>province</code> ISO code, and refill the city list when the province changes. This page is a complete working example with no dependencies: view its source to copy it.</p>
+        </details>
+        <details>
+          <summary>Does it include Urdu city names?</summary>
+          <p>Yes for 117 of the 172 cities, and for every province except Islamabad Capital Territory. The rest have no Urdu spelling yet, and corrections or additions are welcome on GitHub.</p>
+        </details>
+        <details>
+          <summary>Is the data free to use, and is it official?</summary>
+          <p>It is free under the MIT licence. It is not an official list: the repository does not record a source for each entry, so treat it as a convenient list for address forms and report any mistake you find.</p>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="wrap">Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/pakistan-cities">Source on GitHub</a> &middot; MIT License</footer>
 
   <script type="module">
     const DATA = '../data';
