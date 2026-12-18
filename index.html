@@ -306,10 +306,13 @@ ORDER BY c.name;</code></pre>
         let showAll = false;
         more.addEventListener('click', () => { showAll = true; render(); });
         const search = document.getElementById('search');
+        // Arabic keyboards type ك ي ه where Urdu uses ک ی ہ/ھ, and some people add vowel marks.
+        const foldUrdu = (s) => s.replace(/[\u064B-\u065F\u0670]/g, '').replace(/\u0643/g, '\u06A9').replace(/[\u064A\u0649]/g, '\u06CC').replace(/[\u0647\u06BE]/g, '\u06C1');
         const render = () => {
           const q = search.value.trim().toLowerCase();
+          const qUr = foldUrdu(search.value.trim());
           const rows = cities.filter((c) => (!active || c.province === active) &&
-            (!q || c.name.toLowerCase().includes(q) || (c.name_ur || '').includes(search.value.trim())));
+            (!q || c.name.toLowerCase().includes(q) || (qUr !== '' && foldUrdu(c.name_ur || '').includes(qUr))));
           list.textContent = '';
           const frag = document.createDocumentFragment();
           const limited = !showAll && !q && !active && rows.length > PREVIEW;

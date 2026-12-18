@@ -153,6 +153,18 @@ describe('landing page', () => {
     assert.ok(html.includes(`The other ${missing} cities have no Urdu spelling yet`), 'missing Urdu FAQ answer');
   });
 
+  it('finds Urdu names typed with Arabic letters or vowel marks', () => {
+    const source = html.match(/const foldUrdu = (\(s\) => .+);\n/)[1];
+    const foldUrdu = new Function(`return ${source}`)();
+    const find = (query) => cities.filter((c) => c.name_ur && foldUrdu(c.name_ur).includes(foldUrdu(query))).map((c) => c.name);
+
+    assert.deepEqual(find('كراچي'), ['Karachi']); // Arabic kaf and yeh
+    assert.deepEqual(find('لاهور'), ['Lahore']); // Arabic heh for heh goal
+    assert.deepEqual(find('ٹهٹهہ'), ['Thatta']); // Arabic heh for do-chashmi heh
+    assert.deepEqual(find('کَراچی'), ['Karachi']); // zabar
+    assert.deepEqual(find('کراچی'), ['Karachi']); // already Urdu
+  });
+
   it('has the same questions in the visible FAQ and the FAQPage data', () => {
     const ld = JSON.parse(html.match(/<script type="application\/ld\+json">\s*(\{\s*"@context": "https:\/\/schema.org",\s*"@type": "FAQPage"[\s\S]*?)<\/script>/)[1]);
     const visible = [...html.matchAll(/<div class="card"><h3>([^<]+)<\/h3>/g)].map((m) => m[1]).filter((q) => q.endsWith('?'));
