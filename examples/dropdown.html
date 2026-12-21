@@ -167,6 +167,7 @@
     <div class="grid">
       <form id="address" class="card">
         <h2>Shipping address</h2>
+        <p id="load-error" role="alert" hidden>The province and city lists could not be loaded. Reload the page, or, if you opened this file from disk, serve the repository root over HTTP (<code>npx serve .</code>).</p>
         <label for="province">Province / territory</label>
         <select id="province" name="province" required>
           <option value="">Loading...</option>
@@ -255,11 +256,23 @@
     const otherLabel = document.querySelector('label[for="city-other"]');
     const form = document.querySelector('#address');
     const result = document.querySelector('#result');
+    const loadError = document.querySelector('#load-error');
 
-    const [provinces, cities] = await Promise.all([
-      fetch(`${DATA}/provinces.json`).then((r) => r.json()),
-      fetch(`${DATA}/cities.json`).then((r) => r.json()),
-    ]);
+    async function load(file) {
+      const response = await fetch(`${DATA}/${file}`);
+      if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+      return response.json();
+    }
+
+    let provinces, cities;
+    try {
+      [provinces, cities] = await Promise.all([load('provinces.json'), load('cities.json')]);
+    } catch (error) {
+      // Also happens when the page is opened from disk: browsers block fetch() there.
+      provinceSelect.replaceChildren(new Option('Not available', ''));
+      loadError.hidden = false;
+      throw error;
+    }
 
     // Group cities by province ISO code once. cities.json is already sorted.
     const citiesByProvince = new Map(provinces.map((p) => [p.iso, []]));
