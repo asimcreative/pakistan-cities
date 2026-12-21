@@ -179,7 +179,7 @@
 
         <!-- The list is not exhaustive, so let people type a town that is missing. -->
         <label for="city-other" hidden>City name</label>
-        <input id="city-other" name="city_other" hidden>
+        <input id="city-other" name="city" hidden disabled>
       </form>
 
       <div class="card">
@@ -253,6 +253,7 @@
     const citySelect = document.querySelector('#city');
     const otherInput = document.querySelector('#city-other');
     const otherLabel = document.querySelector('label[for="city-other"]');
+    const form = document.querySelector('#address');
     const result = document.querySelector('#result');
 
     const [provinces, cities] = await Promise.all([
@@ -296,15 +297,18 @@
     });
     otherInput.addEventListener('input', show);
 
+    // Only one of the two city fields is sent, always as "city": the select, or
+    // the text box when "Other" is chosen. A disabled field is never submitted.
     function toggleOther() {
       const other = citySelect.value === OTHER;
+      citySelect.name = other ? '' : 'city';
       otherInput.hidden = otherLabel.hidden = !other;
       otherInput.required = other;
+      otherInput.disabled = !other;
     }
 
     function show() {
-      const city = citySelect.value === OTHER ? otherInput.value.trim() : citySelect.value;
-      result.value = JSON.stringify({ province: provinceSelect.value, city }, null, 2);
+      result.value = JSON.stringify(Object.fromEntries(new FormData(form)), null, 2);
     }
   </script>
 </body>

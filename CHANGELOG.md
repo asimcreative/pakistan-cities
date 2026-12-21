@@ -7,6 +7,7 @@ All notable changes to this project are documented in this file. The format is b
 ### Fixed
 
 - Landing page search: Urdu names are found when typed with an Arabic keyboard layout (`ك`, `ي`, `ه` instead of `ک`, `ی`, `ہ`/`ھ`) or with vowel marks. Before, `كراچي` found nothing.
+- Dropdown example: the form now sends the city the user picked or typed as `city`. Choosing "Other" used to submit `city=__other__` with the typed name in a separate `city_other` field, and a name typed before switching back to a listed city was still sent. The JSON preview is built from the form's real data.
 
 ## 1.0.1 - 2026-12-16
 
