@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - Landing page search: Urdu names are found when typed with an Arabic keyboard layout (`ك`, `ي`, `ه` instead of `ک`, `ی`, `ہ`/`ھ`) or with vowel marks. Before, `كراچي` found nothing.
 - Dropdown example: the form now sends the city the user picked or typed as `city`. Choosing "Other" used to submit `city=__other__` with the typed name in a separate `city_other` field, and a name typed before switching back to a listed city was still sent. The JSON preview is built from the form's real data.
+- Dropdown example: when the data files cannot be loaded (a wrong path, no connection, or the page opened from disk) it now says so. It used to show "Loading..." for ever.
 
 ## 1.0.1 - 2026-12-16
 

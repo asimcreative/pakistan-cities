@@ -142,7 +142,7 @@ describe('dropdown example', () => {
   const html = readFileSync(new URL('examples/dropdown.html', root), 'utf8');
 
   // Runs the page's script against a few stand-in elements and returns them.
-  async function open() {
+  async function open(status = 200) {
     const element = (props = {}) => ({
       value: '', hidden: false, disabled: false, handlers: {},
       addEventListener(type, handler) { this.handlers[type] = handler; },
@@ -156,18 +156,20 @@ describe('dropdown example', () => {
       '#city-other': element({ name: input.match(/name="([^"]+)"/)[1], hidden: / hidden/.test(input), disabled: / disabled/.test(input) }),
       'label[for="city-other"]': element({ hidden: true }),
       '#result': element(),
+      '#load-error': element({ hidden: true }),
     };
     page['#address'] = { fields: [page['#province'], page['#city'], page['#city-other']] };
     // Same rule as a browser: disabled and nameless fields are left out.
     const sent = () => page['#address'].fields.filter((f) => f.name && !f.disabled).map((f) => [f.name, f.value]);
     const AsyncFunction = (async () => {}).constructor;
     const run = new AsyncFunction('document', 'fetch', 'Option', 'FormData', html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]);
-    await run(
+    const done = run(
       { querySelector: (selector) => page[selector] },
-      async (url) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(url, new URL('examples/', root)), 'utf8')) }),
+      async (url) => ({ ok: status === 200, status, json: async () => JSON.parse(readFileSync(new URL(url, new URL('examples/', root)), 'utf8')) }),
       class { constructor(text, value) { Object.assign(this, { text, value }); } },
       function FormData() { return sent(); },
     );
+    await (status === 200 ? done : assert.rejects(done, /HTTP 404/));
     const choose = (selector, value, type = 'change') => { page[selector].value = value; page[selector].handlers[type](); };
     return { page, choose, sent };
   }
@@ -180,6 +182,15 @@ describe('dropdown example', () => {
     choose('#city-other', 'Matli', 'input');
     assert.deepEqual(sent(), [['province', 'PK-SD'], ['city', 'Matli']]);
     assert.deepEqual(JSON.parse(page['#result'].value), { province: 'PK-SD', city: 'Matli' });
+  });
+
+  it('says so when the lists cannot be loaded, instead of "Loading..." for ever', async () => {
+    assert.match(html, /<p id="load-error" role="alert" hidden>/);
+    const ok = await open();
+    assert.equal(ok.page['#load-error'].hidden, true);
+    const failed = await open(404);
+    assert.equal(failed.page['#load-error'].hidden, false);
+    assert.deepEqual(failed.page['#province'].options.map((o) => o.text), ['Not available']);
   });
 
   it('forgets the typed town when a listed city is chosen after all', async () => {
