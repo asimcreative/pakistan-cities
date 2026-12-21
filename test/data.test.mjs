@@ -138,6 +138,60 @@ describe('README', () => {
   });
 });
 
+describe('dropdown example', () => {
+  const html = readFileSync(new URL('examples/dropdown.html', root), 'utf8');
+
+  // Runs the page's script against a few stand-in elements and returns them.
+  async function open() {
+    const element = (props = {}) => ({
+      value: '', hidden: false, disabled: false, handlers: {},
+      addEventListener(type, handler) { this.handlers[type] = handler; },
+      replaceChildren(...options) { this.options = options; this.value = options[0].value; },
+      ...props,
+    });
+    const input = html.match(/<input id="city-other"[^>]*>/)[0];
+    const page = {
+      '#province': element({ name: 'province' }),
+      '#city': element({ name: 'city', disabled: true }),
+      '#city-other': element({ name: input.match(/name="([^"]+)"/)[1], hidden: / hidden/.test(input), disabled: / disabled/.test(input) }),
+      'label[for="city-other"]': element({ hidden: true }),
+      '#result': element(),
+    };
+    page['#address'] = { fields: [page['#province'], page['#city'], page['#city-other']] };
+    // Same rule as a browser: disabled and nameless fields are left out.
+    const sent = () => page['#address'].fields.filter((f) => f.name && !f.disabled).map((f) => [f.name, f.value]);
+    const AsyncFunction = (async () => {}).constructor;
+    const run = new AsyncFunction('document', 'fetch', 'Option', 'FormData', html.match(/<script type="module">([\s\S]*?)<\/script>/)[1]);
+    await run(
+      { querySelector: (selector) => page[selector] },
+      async (url) => ({ ok: true, json: async () => JSON.parse(readFileSync(new URL(url, new URL('examples/', root)), 'utf8')) }),
+      class { constructor(text, value) { Object.assign(this, { text, value }); } },
+      function FormData() { return sent(); },
+    );
+    const choose = (selector, value, type = 'change') => { page[selector].value = value; page[selector].handlers[type](); };
+    return { page, choose, sent };
+  }
+
+  it('sends the typed town as the city when "Other" is chosen', async () => {
+    const { page, choose, sent } = await open();
+    choose('#province', 'PK-SD');
+    choose('#city', '__other__');
+    assert.equal(page['#city-other'].hidden, false);
+    choose('#city-other', 'Matli', 'input');
+    assert.deepEqual(sent(), [['province', 'PK-SD'], ['city', 'Matli']]);
+    assert.deepEqual(JSON.parse(page['#result'].value), { province: 'PK-SD', city: 'Matli' });
+  });
+
+  it('forgets the typed town when a listed city is chosen after all', async () => {
+    const { choose, sent } = await open();
+    choose('#province', 'PK-SD');
+    choose('#city', '__other__');
+    choose('#city-other', 'Matli', 'input');
+    choose('#city', 'Karachi');
+    assert.deepEqual(sent(), [['province', 'PK-SD'], ['city', 'Karachi']]);
+  });
+});
+
 describe('landing page', () => {
   const html = readFileSync(new URL('index.html', root), 'utf8');
   const withUrdu = cities.filter((c) => c.name_ur !== undefined).length;
