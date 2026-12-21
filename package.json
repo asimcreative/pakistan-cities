@@ -1,6 +1,6 @@
 {
   "name": "pakistan-cities",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Pakistan's provinces, territories and cities as JSON, CSV and MySQL, for checkout forms and address dropdowns.",
   "keywords": [
